@@ -1,0 +1,54 @@
+.ticket-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.ticket-header {
+  background: red;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticket-body {
+  display: flex;
+  padding: 20px;
+  gap: 30px;
+}
+
+.ticket-body .left {
+  flex: 2;
+}
+
+.ticket-body .right {
+  flex: 1;
+  text-align: center;
+}
+
+.qr {
+  width: 140px;
+  margin-bottom: 10px;
+}
+
+.paid {
+  display: inline-block;
+  color: green;
+  font-weight: bold;
+}
+
+.ticket-footer {
+  background: red;
+  color: white;
+  padding: 10px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.price {
+  color: red;
+  font-size: 22px;
+}
