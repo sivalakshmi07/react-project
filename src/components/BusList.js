@@ -5,7 +5,7 @@ const BusList = () => {
     <>
       {/* BUS CARD */}
       <div className="card p-4 shadow-sm mb-4">
-        <h5>🚌 Sworgadwari Deluxe</h5>
+        <h5>🚌 Trivandrum Travels</h5>
 
         <div className="d-flex justify-content-between my-2">
           <div>

@@ -59,7 +59,7 @@ const Checkout = () => {
 
         {/* ===== TICKET SUMMARY ===== */}
         <div className="card p-4 mb-4">
-          <h4 className="mb-3">Your Ticket Report Status</h4>
+          <h4 className="mb-3">Ticket Report</h4>
 
           <div className="d-flex justify-content-between mb-2">
             <div>

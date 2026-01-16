@@ -5,7 +5,7 @@ import Services from "../components/Services";
 import TopRoutes from "../components/TopRoutes";
 import Footer from "../components/Footer";
 
-/* ✅ PLACES LIST (GLOBAL TO COMPONENT) */
+/* CITY LIST */
 const places = [
   "Aluva",
   "Ernakulam",
@@ -25,12 +25,17 @@ const Home = () => {
   const [to, setTo] = useState("");
   const [date, setDate] = useState("");
 
+  const [showFrom, setShowFrom] = useState(false);
+  const [showTo, setShowTo] = useState(false);
+
+  const handleSwap = () => {
+    setFrom(to);
+    setTo(from);
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
-
-    navigate("/buses", {
-      state: { from, to, date },
-    });
+    navigate("/buses", { state: { from, to, date } });
   };
 
   return (
@@ -41,38 +46,89 @@ const Home = () => {
             <h4>Search Buses</h4>
 
             <form onSubmit={handleSearch} className="row g-3 mt-2">
+
               {/* FROM */}
-              <div className="col-md-4">
+              <div className="col-md-3 position-relative">
                 <input
                   className="form-control"
-                  placeholder="From"
+                  placeholder="Leaving From"
                   value={from}
-                  onChange={(e) => setFrom(e.target.value)}
-                  list="fromPlaces"
+                  onChange={(e) => {
+                    setFrom(e.target.value);
+                    setShowFrom(true);
+                  }}
+                  onBlur={() => setTimeout(() => setShowFrom(false), 200)}
                   required
                 />
-                <datalist id="fromPlaces">
-                  {places.map((place, index) => (
-                    <option key={index} value={place} />
-                  ))}
-                </datalist>
+
+                {showFrom && (
+                  <div className="city-dropdown">
+                    {places
+                      .filter(p =>
+                        from && p.toLowerCase().includes(from.toLowerCase())
+                      )
+                      .map((place, i) => (
+                        <div
+                          key={i}
+                          className="city-item"
+                          onClick={() => {
+                            setFrom(place);
+                            setShowFrom(false);
+                          }}
+                        >
+                          {place}
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </div>
+
+              {/* SWAP */}
+              <div className="col-md-1 d-flex align-items-center justify-content-center">
+                <button
+                  type="button"
+                  className="swap-btn"
+                  onClick={handleSwap}
+                  title="Swap"
+                >
+                  ↔
+                </button>
               </div>
 
               {/* TO */}
-              <div className="col-md-4">
+              <div className="col-md-3 position-relative">
                 <input
                   className="form-control"
-                  placeholder="To"
+                  placeholder="Going To"
                   value={to}
-                  onChange={(e) => setTo(e.target.value)}
-                  list="toPlaces"
+                  onChange={(e) => {
+                    setTo(e.target.value);
+                    setShowTo(true);
+                  }}
+                  onBlur={() => setTimeout(() => setShowTo(false), 200)}
                   required
                 />
-                <datalist id="toPlaces">
-                  {places.map((place, index) => (
-                    <option key={index} value={place} />
-                  ))}
-                </datalist>
+
+                {showTo && (
+                  <div className="city-dropdown">
+                    {places
+                      .filter(p =>
+                        to && p.toLowerCase().includes(to.toLowerCase())
+                      )
+                      .map((place, i) => (
+                        <div
+                          key={i}
+                          className="city-item"
+                          onClick={() => {
+                            setTo(place);
+                            setShowTo(false);
+                          }}
+                        >
+                          {place}
+                        </div>
+                      ))}
+                  </div>
+                )}
               </div>
 
               {/* DATE */}
@@ -86,10 +142,13 @@ const Home = () => {
                 />
               </div>
 
-              {/* SEARCH BUTTON */}
-              <div className="col-md-1 d-grid">
-                <button className="btn btn-danger">Search</button>
+              {/* SEARCH */}
+              <div className="col-md-2 d-grid">
+                <button className="btn btn-danger h-100">
+                  Search
+                </button>
               </div>
+
             </form>
           </div>
         </div>

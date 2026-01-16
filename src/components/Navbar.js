@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-
+import { showToast } from "../utils/showToast";
 const Navbar = () => {
   const location = useLocation();
 
@@ -82,11 +82,11 @@ const Navbar = () => {
   >
     Register
   </button>
-  <button
-  className="btn btn-outline-danger"
+<button
+  className="btn btn-danger ms-2"
   onClick={() => {
     localStorage.removeItem("isLoggedIn");
-    alert("Logged out");
+    showToast("Logged out successfully", "warning");
   }}
 >
   Logout
